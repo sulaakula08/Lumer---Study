@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Theme tokens: "scientific plate" ----------
+   White paper, ink, one ink per subject. Night is the same plate at night. */
+:root {
+  color-scheme: light;
+  --c-bg: #ffffff;
+  --c-panel: #ffffff;
+  --c-panel-2: #f3f4f6;
+  --c-border: #d8dbe2;
+  --c-fg: #10131a;
+  --c-muted: #5a6070;
+  --c-grid: #e9ebf0;
+  --ink-phys: #0b4f8a;  /* prussian */
+  --ink-math: #c1121f;  /* carmine */
+  --ink-chem: #9a5b13;  /* copper */
+  --ink-bio:  #2f7d32;  /* leaf */
+
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600;
+  --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+  --good: #1f7a35; --bad: #c1121f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not(.light)) {
+    color-scheme: dark;
+    --c-bg: #0f1217; --c-panel: #0f1217; --c-panel-2: #181c24; --c-border: #2a303c;
+    --c-fg: #eceef2; --c-muted: #9aa1b0; --c-grid: #1e232d;
+    --ink-phys: #6fb0ec; --ink-math: #ff6b6b; --ink-chem: #e0a050; --ink-bio: #6cc070;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+    --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+    --good: #4cc36a; --bad: #ff6b6b;
+  }
+}
+.dark {
+  color-scheme: dark;
+  --c-bg: #0f1217; --c-panel: #0f1217; --c-panel-2: #181c24; --c-border: #2a303c;
+  --c-fg: #eceef2; --c-muted: #9aa1b0; --c-grid: #1e232d;
+  --ink-phys: #6fb0ec; --ink-math: #ff6b6b; --ink-chem: #e0a050; --ink-bio: #6cc070;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+  --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+  --good: #4cc36a; --bad: #ff6b6b;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-panel: var(--c-panel);
+  --color-panel-2: var(--c-panel-2);
+  --color-line: var(--c-border);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-muted);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+  --color-phys: var(--ink-phys);
+  --color-math: var(--ink-math);
+  --color-chem: var(--ink-chem);
+  --color-bio: var(--ink-bio);
+  --font-serif: "Literata", Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--c-bg);
+  color: var(--c-fg);
+  font: 16px/1.55 var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+*, *::before, *::after { min-width: 0; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 600; line-height: 1.08; letter-spacing: -0.01em; }
+.ui, button, input, select, label, .chip { font-family: var(--font-sans); }
+
+.card {
+  background: var(--c-panel);
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  border-radius: 4px; padding: .55rem .95rem; font-weight: 500; font-size: .9rem; min-height: 40px;
+  border: 1px solid var(--c-border); background: var(--c-panel); color: var(--c-fg);
+  transition: transform .12s ease, background .15s ease, border-color .15s ease;
+  cursor: pointer; user-select: none;
+}
+.btn:hover { border-color: var(--c-fg); }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary { background: var(--accent, var(--c-fg)); border-color: var(--accent, var(--c-fg)); color: var(--c-bg); }
+.btn-primary:hover { filter: brightness(1.08); border-color: transparent; }
+.btn-sm { padding: .3rem .65rem; font-size: .82rem; min-height: 32px; }
+.btn-on { background: color-mix(in oklab, var(--accent, var(--c-fg)) 12%, var(--c-panel)); border-color: var(--accent, var(--c-fg)); color: var(--c-fg); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: .35rem; font-size: .75rem; font-weight: 600;
+  padding: .15rem .5rem; border-radius: 3px; background: var(--c-panel-2); color: var(--c-muted);
+  border: 1px solid var(--c-border);
+}
+
+/* Range slider */
+input[type="range"] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px;
+  background: var(--c-panel-2); outline: none; border: 1px solid var(--c-border);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--accent, var(--c-fg)); border: 3px solid var(--c-panel); box-shadow: 0 0 0 1px var(--accent, var(--c-fg));
+  cursor: grab;
+}
+input[type="range"]::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%; background: var(--accent, var(--c-fg));
+  border: 3px solid var(--c-panel); cursor: grab;
+}
+input[type="range"]:focus-visible { box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent, var(--c-fg)) 40%, transparent); }
+
+input[type="number"], input[type="text"], select {
+  background: var(--c-panel-2); border: 1px solid var(--c-border); color: var(--c-fg);
+  border-radius: 4px; padding: .5rem .7rem; font-size: 16px; outline: none;
+}
+input[type="number"]:focus, input[type="text"]:focus, select:focus { border-color: var(--accent, var(--c-fg)); }
+
+:focus-visible { outline: 2px solid var(--accent, var(--c-fg)); outline-offset: 2px; }
+
+.grid-bg {
+  background-image:
+    linear-gradient(var(--c-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--c-grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+.shake { animation: shake .4s ease; }
+
+@keyframes pop { 0%{transform:scale(.6);opacity:0} 60%{transform:scale(1.15);opacity:1} 100%{transform:scale(1)} }
+.pop { animation: pop .45s ease; }
+
+.katex { font-size: 1.08em; }
+.katex-display { margin: .6em 0; overflow-x: auto; overflow-y: hidden; padding: .2em 0; }
+
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--c-border); border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
