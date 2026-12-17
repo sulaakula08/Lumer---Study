@@ -11,6 +11,7 @@ const Practice = lazy(() => import('./pages/Practice'))
 const Review = lazy(() => import('./pages/Review'))
 const Formulas = lazy(() => import('./pages/Formulas'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
+const VideoPage = lazy(() => import('./pages/Video'))
 
 function Footer() {
   return (
@@ -58,6 +59,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/s/:subject" element={<SubjectPage />} />
             <Route path="/l/:id" element={<LessonPage />} />
+            <Route path="/v/:id" element={<VideoPage />} />
             <Route path="/lab" element={<Lab />} />
             <Route path="/lab/:id" element={<Lab />} />
             <Route path="/practice" element={<Practice />} />

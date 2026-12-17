@@ -10,3 +10,14 @@ npm run dev
 ```
 
 Стек: Vite, React, TypeScript, Tailwind CSS, React Three Fiber, KaTeX.
+
+## Озвучка видеоуроков
+
+Видеоуроки озвучены заранее нейросетевым голосом Microsoft «Светлана» (файлы в `public/voice/`).
+После правки текста видео перезапишите озвучку (нужен Python и `pip install edge-tts`):
+
+```bash
+npm run voice
+```
+
+Записываются только новые или изменённые фразы.

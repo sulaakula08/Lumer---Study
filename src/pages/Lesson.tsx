@@ -8,6 +8,7 @@ import { Rich } from '../components/Tex'
 import { QuestionView, numOk, parseNum } from '../components/QuestionView'
 import type { WorkedStep } from '../content/types'
 import { Loading } from '../App'
+import { videoForLesson, videoSeconds } from '../video'
 
 const STEPS = ['Вопрос', 'Исследование', 'Теория', 'Пример', 'Сам', 'Проверка'] as const
 
@@ -29,6 +30,7 @@ export default function LessonPage() {
   const sim = simById(lesson.sim)!
   const Sim = sim.C
   const ls = s.lessons[lesson.id]
+  const video = videoForLesson(lesson.id)
   const sameSubject = LESSONS.filter((l) => l.subject === lesson.subject && l.id !== lesson.id)
 
   return (
@@ -41,7 +43,17 @@ export default function LessonPage() {
             <span>{lesson.grade} класс</span>
             {ls?.completed && <span className="chip">пройден · {Math.round(ls.best * 100)}%</span>}
           </div>
-          <h1 className="mt-2 text-[clamp(28px,3.6vw,44px)]">{lesson.title}</h1>
+          <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+            <h1 className="text-[clamp(28px,3.6vw,44px)]">{lesson.title}</h1>
+            {video && (
+              <Link to={`/v/${video.id}`} className="ui group flex items-center gap-3 rounded-full border border-line py-1.5 pl-1.5 pr-4 text-sm transition hover:border-[var(--accent)]">
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-[var(--accent)] text-[var(--c-bg)] transition group-hover:scale-110">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z" /></svg>
+                </span>
+                <span><b>Видеоурок</b> <span className="text-muted">· {Math.max(1, Math.round(videoSeconds(video) / 60))} мин</span></span>
+              </Link>
+            )}
+          </div>
         </div>
       </div>
 

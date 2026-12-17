@@ -6,6 +6,8 @@ import { simById } from '../sims'
 import { mastery, masteryLabel, useProgress } from '../lib/progress'
 import type { Grade } from '../content/types'
 import { MasteryDot } from './Home'
+import { videosFor } from '../video'
+import { VideoCard } from './Video'
 
 export default function SubjectPage() {
   const { subject = 'physics' } = useParams()
@@ -29,6 +31,20 @@ export default function SubjectPage() {
           </div>
         </div>
       </section>
+
+      {videosFor(sub.id).length > 0 && (
+        <section className="border-b border-line">
+          <div className="mx-auto max-w-[1240px] px-[max(4vw,16px)] py-8">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-[28px]">Видеоуроки</h2>
+              <span className="ui text-sm text-muted">анимация · озвучка · субтитры</span>
+            </div>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {videosFor(sub.id).filter((v) => grade === 'all' || v.grade === grade).map((v) => <VideoCard key={v.id} id={v.id} />)}
+            </div>
+          </div>
+        </section>
+      )}
 
       <div className="mx-auto grid max-w-[1240px] gap-12 px-[max(4vw,16px)] py-10">
         {grades.map((g) => {

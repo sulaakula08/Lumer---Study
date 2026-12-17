@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit -p . && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "voice": "node scripts/export-narration.mjs && python scripts/make-voice.py"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.9",
